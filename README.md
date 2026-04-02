@@ -60,7 +60,7 @@ python app.py --input meeting.txt --prompt-version v1 --api-key YOUR_KEY
 ---
 
 ## Video Walkthrough
-*[Link to be added after recording]*
+https://youtu.be/nuMkBkQRP7c
 
 ---
 
