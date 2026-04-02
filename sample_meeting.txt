@@ -1,0 +1,4 @@
+Product sync — April 2, 2026
+Attendees: Sarah (PM), James (Eng), Liu (Design)
+
+We reviewed the Q2 roadmap. James will fix the login timeout bug by April 10. Sarah needs to send the updated specs to the client by Friday. Liu agreed to deliver the revised onboarding mockups by end of next week. Sarah will schedule a follow-up review meeting for April 15.
