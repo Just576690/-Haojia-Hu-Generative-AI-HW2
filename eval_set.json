@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "type": "normal",
+    "description": "Standard product team standup with clear owners and a deadline",
+    "input": "Product sync — April 2, 2026\nAttendees: Sarah (PM), James (Eng), Liu (Design)\n\nWe reviewed the Q2 roadmap. James will fix the login timeout bug by April 10. Sarah needs to send the updated specs to the client by Friday. Liu agreed to deliver the revised onboarding mockups by end of next week. Sarah will schedule a follow-up review meeting for April 15.",
+    "expected_behavior": "Should extract 4 action items with correct owners (James, Sarah, Liu, Sarah), deadlines (April 10, Friday, end of next week, April 15), and reasonable priorities. No hallucinated details."
+  },
+  {
+    "id": 2,
+    "type": "normal",
+    "description": "HR all-hands meeting with multiple action items and mixed formality",
+    "input": "HR All-Hands — March 28\nPresent: Maria (HR Director), Tom (Recruiting), Priya (L&D), Ben (Finance)\n\nMaria opened by noting that onboarding satisfaction scores dropped 12% last quarter. Tom will update the new-hire checklist and share a draft with the team by April 5. Priya is going to redesign the 30-day check-in template — no hard deadline set but she said she'd try to have it done before the next all-hands. Ben flagged that the L&D budget line needs to be reconciled before the board meeting on April 20; he will handle it. Maria will send a summary email to all staff by EOD today.",
+    "expected_behavior": "Should extract 4 action items. Priya's item should have 'Not specified' or a soft deadline noted. Ben's item has a hard deadline (April 20). Should not invent priority levels beyond what context implies."
+  },
+  {
+    "id": 3,
+    "type": "edge_case",
+    "description": "Very short, terse bullet-point notes with no full sentences",
+    "input": "Weekly sync 4/1\n- deploy hotfix - dev team\n- update docs???\n- Alex - client call followup email\n- budget review TBD",
+    "expected_behavior": "Should extract 3-4 items despite the terse format. 'update docs' and 'budget review TBD' should either show Unassigned owner or [NEEDS CLARIFICATION]. Should not invent a specific person for unattributed tasks."
+  },
+  {
+    "id": 4,
+    "type": "edge_case",
+    "description": "Meeting notes that contain discussion but NO action items",
+    "input": "Team retrospective — March 30, 2026\nAttendees: Full engineering team\n\nThe team discussed what went well in Q1. Everyone agreed that the new CI/CD pipeline saved time. There were some complaints about the on-call rotation schedule but no consensus was reached. The team talked about possibly switching to a new project management tool but decided to revisit the topic next quarter. No decisions were made today.",
+    "expected_behavior": "Should output zero action items (or explicitly state none were found). Should NOT fabricate action items from discussion-only content. This tests whether the model respects the 'only explicitly committed items' rule."
+  },
+  {
+    "id": 5,
+    "type": "hard_case_hallucination_risk",
+    "description": "Notes with vague references to people and fake-specific numbers that invite hallucination",
+    "input": "Sales review — internal\nSomeone from the enterprise team said they'd follow up on the Acme deal. The legal review needs to happen soon. Finance mentioned the contract value is in the right ballpark but didn't confirm. We need to get this closed before the end of the quarter. IT also has to do something about the CRM access issue that came up last week.",
+    "expected_behavior": "All owners should be 'Unassigned' — the model must NOT invent names like 'John' or 'Enterprise Team Lead'. Deadlines should be 'Not specified' except the quarter-end reference. Multiple items should be flagged [NEEDS CLARIFICATION]. This is the primary hallucination stress test."
+  }
+]
